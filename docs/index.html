@@ -40,8 +40,8 @@
   button svg { width: 16px; height: 16px; flex: none; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .panel { border: 1px solid var(--line); border-radius: 8px; background: var(--soft); padding: 12px; min-width: 0; }
-  .panel h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .panel h2 small { font-weight: 400; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .panel h2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; white-space: nowrap; }
+  .panel h2 small { font-weight: 400; color: var(--muted); font-size: 13px; white-space: normal; }
   canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--stage); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
   .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; color: var(--muted); white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
