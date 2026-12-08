@@ -1,0 +1,30 @@
+{
+  "name": "hand-gestures",
+  "version": "0.1.0",
+  "description": "Gesture recognition on MediaPipe hand landmarks: pinch with hysteresis, pinch-drag zoom, finger snap, two-hand clap, cooldowns and an event API. Pure logic, testable without a camera.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test \"dist-test/test/*.test.js\"",
+    "coverage": "tsc -p tsconfig.test.json && node --test --experimental-test-coverage --test-coverage-exclude=\"dist-test/test/**\" \"dist-test/test/*.test.js\"",
+    "fixtures": "tsc -p tsconfig.test.json && node dist-test/tools/make-fixtures.js",
+    "demo": "npm run build && rm -rf docs/lib && mkdir -p docs/lib && cp dist/*.js docs/lib/",
+    "check:docs": "node tools/check-docs.mjs"
+  },
+  "keywords": ["mediapipe", "hand-tracking", "gestures", "pinch", "zoom", "webcam", "hand-landmarker"],
+  "author": "Stanišić (stanisic-dev)",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "homepage": "https://stanisic-dev.github.io/hand-gestures/",
+  "repository": { "type": "git", "url": "https://github.com/stanisic-dev/hand-gestures.git" }
+}
