@@ -5,7 +5,8 @@ const MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/h
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-root.dataset.theme = localStorage.getItem("hg-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const hashTheme = (location.hash.match(/theme=(dark|light)/) || [])[1]; // set when the demo is embedded
+root.dataset.theme = hashTheme || localStorage.getItem("hg-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 const css = (name) => getComputedStyle(root).getPropertyValue(name).trim();
 
 // ── recognizer and what it drives ──────────────────────────
