@@ -140,14 +140,12 @@ flowchart LR
   E --> APP["your app / draw.ts overlay"]
 ```
 
-
 ## Tech stack
 
 - TypeScript 5 (strict), no runtime dependencies
 - MediaPipe Hands in the browser demo (camera optional)
 - `node:test` with recorded fixtures
 - GitHub Actions, GitHub Pages
-
 
 ## Project structure
 
