@@ -1,13 +1,36 @@
+<!-- hand-gestures · README styled per stanisic-dev README-STYLE.md -->
+<p align="center">
+  <a href="https://stanisic-dev.github.io/hand-gestures/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.png">
+      <img alt="hand-gestures — Pinch, snap and clap from hand landmarks" src="docs/media/banner-dark.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev/hand-gestures/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/stanisic-dev/hand-gestures/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/hand-gestures/commits/main"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-ff8a3d?style=flat-square"></a>
+  <a href="https://github.com/stanisic-dev/hand-gestures"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white"></a>
+  <a href="https://stanisic-dev.github.io/hand-gestures/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-ff5a1f?style=flat-square&logo=googlechrome&logoColor=white"></a>
+</p>
+
 # hand-gestures
 
-[![CI](https://github.com/stanisic-dev/hand-gestures/actions/workflows/ci.yml/badge.svg)](https://github.com/stanisic-dev/hand-gestures/actions/workflows/ci.yml)
+**Pinch, snap and clap from hand landmarks**
 
 Turn webcam hand landmarks into gestures: pinch, pinch-and-drag to zoom, a finger snap, a two-hand clap. You give it
 the 21 points per hand that [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)
 returns for each video frame, plus a timestamp. It gives you events. There is no camera, DOM or timer inside, so
 every gesture is tested on recorded landmark sequences.
 
-**Live demo:** https://stanisic-dev.github.io/hand-gestures/ — the camera starts only after you click. No camera?
+<p align="center">
+  <a href="https://stanisic-dev.github.io/hand-gestures/"><img alt="Open the live demo" src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20demo-stanisic--dev.github.io%2Fhand--gestures-ff5a1f?style=for-the-badge"></a>
+</p>
+
+The camera starts only after you click. No camera?
 It replays a recorded session through the same recognizer.
 
 ![demo](docs/demo.png)
@@ -106,6 +129,44 @@ storage. I chose the CDN over vendoring because the WASM files and the model are
 in a git repository. Before loading, the page checks for WebGL: MediaPipe needs it for image conversion even on the
 CPU delegate, and without it every frame fails later with an error nobody can read.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  L["MediaPipe hand landmarks<br/>21 points per hand"] --> G["geometry.ts<br/>distances in hand sizes"]
+  G --> R["recognizer.ts<br/>pinch hysteresis · zoom · snap · clap"]
+  R --> E["emitter.ts<br/>events + cooldowns"]
+  REC["recording.ts / synth.ts<br/>recorded and synthetic hands"] --> G
+  E --> APP["your app / draw.ts overlay"]
+```
+
+
+## Tech stack
+
+- TypeScript 5 (strict), no runtime dependencies
+- MediaPipe Hands in the browser demo (camera optional)
+- `node:test` with recorded fixtures
+- GitHub Actions, GitHub Pages
+
+
+## Project structure
+
+```text
+package.json
+src/draw.ts
+src/emitter.ts
+src/geometry.ts
+src/index.ts
+src/recognizer.ts
+src/recording.ts
+src/synth.ts
+test/fixtures.test.ts
+test/unit.test.ts
+tools/check-docs.mjs
+tools/make-fixtures.ts
+docs/            the browser demo, served by GitHub Pages
+```
+
 ## Limits
 
 - The thresholds are tuned for one hand about half a metre from a laptop camera. They are options because other
@@ -115,6 +176,17 @@ CPU delegate, and without it every frame fails later with an error nobody can re
 - A clap needs both hands in view; hands that overlap a lot are often lost by the tracker right at the moment of
   contact, which is why the clap fires on approach, not on contact.
 
+## Contributing
+
+Issues and pull requests are welcome. Please keep changes small and run the tests before opening a PR; a bug report with a failing input is the most useful thing you can send me.
+
 ## License
 
 MIT
+
+---
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev"><img alt="stanisic-dev" src="docs/media/banner-mark.svg" width="28" height="28"></a><br>
+  <sub>Part of the <a href="https://github.com/stanisic-dev"><b>stanisic-dev</b></a> portfolio · built by Stanišić in Belgrade · <a href="mailto:stanisic.dev@gmail.com">stanisic.dev@gmail.com</a></sub>
+</p>
